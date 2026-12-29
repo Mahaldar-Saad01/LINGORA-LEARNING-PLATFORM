@@ -17,7 +17,7 @@ from academics.services.speaking_practice import score_speaking_answer
 from progress.models import LearningStats
 from . import first_assessment  # noqa: F401 - keeps placement services explicitly separate
 from assessments.models import BadgeDefinition, RecurringAssessment, RecurringAssessmentAnswer, UserBadge
-
+from django.shortcuts import get_object_or_404
 
 ASSESSMENT_CONFIG = {
     'daily': {'questions': 6, 'xp': 15, 'minutes': '3-5'},
@@ -240,7 +240,11 @@ def _award_badges(assessment):
 
 @transaction.atomic
 def complete_assessment(assessment_id, user):
-    assessment = RecurringAssessment.objects.select_for_update().get(id=assessment_id, user=user)
+    assessment = get_object_or_404(
+        RecurringAssessment.objects.select_for_update(),
+        id=assessment_id,
+        user=user,
+    )
     if assessment.status == RecurringAssessment.Status.COMPLETED:
         return assessment, [], False
     answers = list(assessment.answers.all())

@@ -18,6 +18,7 @@ import TutorPage from "../pages/TutorPage.jsx";
 import CommunityPage from "../pages/CommunityPage.jsx";
 import SettingsPage from "../pages/SettingsPage.jsx";
 import FloatingAITutor from "../components/FloatingAITutor.jsx";
+import ProtectedRoute from "../auth/ProtectedRoute.jsx";
 
 function StopSpeechOnNavigation(){
     const location = useLocation();
@@ -36,28 +37,32 @@ function AppRoutes(){
     return(
         <BrowserRouter>
             <StopSpeechOnNavigation />
-            <FloatingAITutor />
+            {/* <FloatingAITutor /> */}
             <Routes>
+                {/* public */}
                 <Route path="/" element={<Landing/>}/>
-                <Route path="/dashboard" element={<Dashboard/>}/>
-                <Route path="/community" element={<CommunityPage/>}/>
-                <Route path="/settings" element={<SettingsPage/>}/>
-                <Route path="/tutor" element={<TutorPage/>}/>
-                <Route path="/ai-tutor" element={<TutorPage/>}/>
-                <Route path="/assessment" element={<Assessment/>}/>
-                <Route path="/login" element={<Login/>}/>
                 <Route path="/register" element={<Register/>}/>
-                <Route path="/lessons" element={<Lessons/>}/>
-                <Route path="/lessons/:lessonId" element={<LessonJourneyPage/>}/>
-                <Route path="/learning-insights" element={<LearningInsightsPage/>}/>
-                <Route path="/assessments" element={<AssessmentsPage/>}/>
-                <Route path="/assessments/daily" element={<AssessmentTakingPage/>}/>
-                <Route path="/assessments/weekly" element={<AssessmentTakingPage/>}/>
-                <Route path="/assessments/monthly" element={<AssessmentTakingPage/>}/>
-                <Route path="/assessments/:assessmentId" element={<AssessmentTakingPage/>}/>
-                <Route path="/assessments/:assessmentId/results" element={<AssessmentResultsPage/>}/>
-                <Route path="/badges" element={<BadgesPage/>}/>
-                <Route path="/profile" element={<Profile/>}/>
+                <Route path="/login" element={<Login/>}/>
+                {/* private */}
+                <Route element={<ProtectedRoute/>}>
+                    <Route path="/dashboard" element={<Dashboard/>}/>
+                    <Route path="/community" element={<CommunityPage/>}/>
+                    <Route path="/settings" element={<SettingsPage/>}/>
+                    <Route path="/tutor" element={<TutorPage/>}/>
+                    <Route path="/ai-tutor" element={<TutorPage/>}/>
+                    <Route path="/assessment" element={<Assessment/>}/>
+                    <Route path="/lessons" element={<Lessons/>}/>
+                    <Route path="/lessons/:lessonId" element={<LessonJourneyPage/>}/>
+                    <Route path="/learning-insights" element={<LearningInsightsPage/>}/>
+                    <Route path="/assessments" element={<AssessmentsPage/>}/>
+                    <Route path="/assessments/daily" element={<AssessmentTakingPage/>}/>
+                    <Route path="/assessments/weekly" element={<AssessmentTakingPage/>}/>
+                    <Route path="/assessments/monthly" element={<AssessmentTakingPage/>}/>
+                    <Route path="/assessments/:assessmentId" element={<AssessmentTakingPage/>}/>
+                    <Route path="/assessments/:assessmentId/results" element={<AssessmentResultsPage/>}/>
+                    <Route path="/badges" element={<BadgesPage/>}/>
+                    <Route path="/profile" element={<Profile/>}/>
+                </Route>
             </Routes>
         </BrowserRouter>
     );

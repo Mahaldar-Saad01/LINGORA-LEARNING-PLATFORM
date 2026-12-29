@@ -69,9 +69,9 @@ function Profile() {
     updateNotificationPreferences({ [field]: val }).catch(() => { })
   }
 
-  if (!hasAccessToken) {
-    return <Navigate to="/login" replace />
-  }
+  // if (!hasAccessToken) {
+  //   return <Navigate to="/login" replace />
+  // }
 
   const updatePreference = (key, value, setter) => {
     setter(value)
